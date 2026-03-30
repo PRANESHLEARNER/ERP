@@ -3,6 +3,7 @@
 
 import React from 'react';
 import { motion } from 'framer-motion';
+import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer } from 'recharts';
 
 const DashboardPage = () => {
   const stats = [
@@ -10,6 +11,15 @@ const DashboardPage = () => {
     { title: 'New Customers', value: '12', change: '+10%', changeType: 'increase' },
     { title: 'Pending Invoices', value: '3', change: '-2%', changeType: 'decrease' },
     { title: 'Completed Tasks', value: '25', change: '+15%', changeType: 'increase' },
+  ];
+
+  const salesData = [
+    { name: 'Jan', sales: 4000 },
+    { name: 'Feb', sales: 3000 },
+    { name: 'Mar', sales: 5000 },
+    { name: 'Apr', sales: 4500 },
+    { name: 'May', sales: 6000 },
+    { name: 'Jun', sales: 5500 },
   ];
 
   const getChangeColor = (changeType: string) => {
@@ -48,10 +58,16 @@ const DashboardPage = () => {
           className="bg-white rounded-lg shadow-md p-6"
         >
           <h2 className="text-xl font-bold mb-4">Sales Overview</h2>
-          {/* Placeholder for a chart */}
-          <div className="h-64 bg-gray-200 rounded-lg flex items-center justify-center">
-            <p className="text-gray-500">Sales chart will be here</p>
-          </div>
+          <ResponsiveContainer width="100%" height={300}>
+            <BarChart data={salesData}>
+              <CartesianGrid strokeDasharray="3 3" />
+              <XAxis dataKey="name" />
+              <YAxis />
+              <Tooltip />
+              <Legend />
+              <Bar dataKey="sales" fill="#8884d8" />
+            </BarChart>
+          </ResponsiveContainer>
         </motion.div>
         <motion.div 
           initial={{ opacity: 0, y: 20 }} 

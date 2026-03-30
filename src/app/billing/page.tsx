@@ -1,23 +1,42 @@
 
 'use client'
 
-import React from 'react';
+import React, { useState } from 'react';
 import { motion } from 'framer-motion';
+import { FiFilter } from 'react-icons/fi';
 
 const BillingPage = () => {
-  const invoices = [
-    { id: 'INV-001', customer: 'Priya Sharma', amount: '₹15,000', status: 'Paid', date: '2023-09-15', dueDate: '2023-10-15' },
-    { id: 'INV-002', customer: 'Rahul Kumar', amount: '₹25,000', status: 'Pending', date: '2023-09-20', dueDate: '2023-10-20' },
-    { id: 'INV-003', customer: 'Anjali Singh', amount: '₹10,000', status: 'Paid', date: '2023-09-25', dueDate: '2023-10-25' },
-    { id: 'INV-004', customer: 'Sanjay Verma', amount: '₹30,000', status: 'Overdue', date: '2023-08-10', dueDate: '2023-09-10' },
+  const initialInvoices = [
+    { id: 1, invoiceNumber: 'INV-001', clientName: 'Innovate Solutions', amount: 5000, dueDate: '2023-10-15', status: 'Paid' },
+    { id: 2, invoiceNumber: 'INV-002', clientName: 'Tech Giants', amount: 12000, dueDate: '2023-10-20', status: 'Pending' },
+    { id: 3, invoiceNumber: 'INV-003', clientName: 'Creative Designs', amount: 7500, dueDate: '2023-09-30', status: 'Overdue' },
+    { id: 4, invoiceNumber: 'INV-004', clientName: 'Data Weavers', amount: 9000, dueDate: '2023-10-25', status: 'Pending' },
+    { id: 5, invoiceNumber: 'INV-005', clientName: 'Health First', amount: 3500, dueDate: '2023-10-10', status: 'Paid' },
   ];
 
-  const getStatusColor = (status: string) => {
+  const [invoices, setInvoices] = useState(initialInvoices);
+  const [filter, setFilter] = useState('All');
+
+  const handleFilterChange = (newFilter: string) => {
+    setFilter(newFilter);
+    if (newFilter === 'All') {
+      setInvoices(initialInvoices);
+    } else {
+      const filteredInvoices = initialInvoices.filter(invoice => invoice.status === newFilter);
+      setInvoices(filteredInvoices);
+    }
+  };
+
+  const getStatusClass = (status: string) => {
     switch (status) {
-      case 'Paid': return 'text-green-600 bg-green-100';
-      case 'Pending': return 'text-yellow-600 bg-yellow-100';
-      case 'Overdue': return 'text-red-600 bg-red-100';
-      default: return 'text-gray-600 bg-gray-100';
+      case 'Paid':
+        return 'bg-green-100 text-green-800';
+      case 'Pending':
+        return 'bg-yellow-100 text-yellow-800';
+      case 'Overdue':
+        return 'bg-red-100 text-red-800';
+      default:
+        return 'bg-gray-100 text-gray-800';
     }
   };
 
@@ -30,41 +49,48 @@ const BillingPage = () => {
     >
       <div className="flex justify-between items-center mb-6">
         <h1 className="text-2xl md:text-3xl font-bold">Billing</h1>
-        <button className="bg-blue-500 hover:bg-blue-600 text-white font-bold py-2 px-4 rounded-lg shadow-md">
-          New Invoice
-        </button>
+        <div className="flex items-center space-x-2">
+          <FiFilter className="text-gray-500" />
+          <select 
+            onChange={(e) => handleFilterChange(e.target.value)} 
+            className="border rounded-lg p-2"
+            value={filter}
+          >
+            <option value="All">All</option>
+            <option value="Paid">Paid</option>
+            <option value="Pending">Pending</option>
+            <option value="Overdue">Overdue</option>
+          </select>
+        </div>
       </div>
       <div className="bg-white rounded-lg shadow-md overflow-x-auto">
-        <table className="min-w-full bg-white">
-          <thead className="bg-gray-200">
+        <table className="min-w-full divide-y divide-gray-200">
+          <thead className="bg-gray-50">
             <tr>
-              <th className="py-3 px-4 text-left">Invoice ID</th>
-              <th className="py-3 px-4 text-left">Customer</th>
-              <th className="py-3 px-4 text-left">Amount</th>
-              <th className="py-3 px-4 text-left">Status</th>
-              <th className="py-3 px-4 text-left">Date</th>
-              <th className="py-3 px-4 text-left">Due Date</th>
+              <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Invoice</th>
+              <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Client</th>
+              <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Amount</th>
+              <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Due Date</th>
+              <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Status</th>
             </tr>
           </thead>
-          <tbody>
+          <tbody className="bg-white divide-y divide-gray-200">
             {invoices.map((invoice, index) => (
-              <motion.tr
+              <motion.tr 
                 key={invoice.id}
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.5, delay: index * 0.1 }}
-                className="hover:bg-gray-100 border-b"
               >
-                <td className="py-3 px-4">{invoice.id}</td>
-                <td className="py-3 px-4">{invoice.customer}</td>
-                <td className="py-3 px-4">{invoice.amount}</td>
-                <td className="py-3 px-4">
-                  <span className={`py-1 px-3 rounded-full text-sm ${getStatusColor(invoice.status)}`}>
+                <td className="px-6 py-4 whitespace-nowrap">{invoice.invoiceNumber}</td>
+                <td className="px-6 py-4 whitespace-nowrap">{invoice.clientName}</td>
+                <td className="px-6 py-4 whitespace-nowrap">₹{invoice.amount.toLocaleString()}</td>
+                <td className="px-6 py-4 whitespace-nowrap">{invoice.dueDate}</td>
+                <td className="px-6 py-4 whitespace-nowrap">
+                  <span className={`px-2 inline-flex text-xs leading-5 font-semibold rounded-full ${getStatusClass(invoice.status)}`}>
                     {invoice.status}
                   </span>
                 </td>
-                <td className="py-3 px-4">{invoice.date}</td>
-                <td className="py-3 px-4">{invoice.dueDate}</td>
               </motion.tr>
             ))}
           </tbody>
