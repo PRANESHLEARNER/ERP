@@ -5,6 +5,7 @@ import React, { useState, useMemo } from 'react';
 import { motion } from 'framer-motion';
 import { FiPlus, FiFilter, FiX, FiShoppingCart, FiTrendingUp, FiDollarSign } from 'react-icons/fi';
 import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer } from 'recharts';
+import CustomTooltip from '@/components/CustomTooltip';
 
 const SalesPage = () => {
   const initialSales = [
@@ -83,7 +84,7 @@ const SalesPage = () => {
             <CartesianGrid strokeDasharray="3 3" />
             <XAxis dataKey="month" />
             <YAxis />
-            <Tooltip formatter={(value: number) => `₹${value.toLocaleString('en-IN')}`} />
+            <Tooltip content={<CustomTooltip />} />
             <Legend />
             <Line type="monotone" dataKey="Sales" stroke="#3b82f6" strokeWidth={2} />
           </LineChart>

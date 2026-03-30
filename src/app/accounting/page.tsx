@@ -5,6 +5,7 @@ import React, { useState, useMemo } from 'react';
 import { motion } from 'framer-motion';
 import { FiPlus, FiFilter, FiX, FiTrendingUp, FiTrendingDown, FiDollarSign } from 'react-icons/fi';
 import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer } from 'recharts';
+import CustomTooltip from '@/components/CustomTooltip';
 
 const AccountingPage = () => {
   const initialTransactions = [
@@ -50,14 +51,14 @@ const AccountingPage = () => {
   }, [transactions]);
 
   const filteredTransactions = transactions.filter(t => filter === 'All' || t.type === filter);
-  
+
   const handleAddTransaction = (e: React.FormEvent<HTMLFormElement>) => {
       e.preventDefault();
       const form = e.currentTarget;
       const description = (form.elements.namedItem('description') as HTMLInputElement).value;
       const amount = parseFloat((form.elements.namedItem('amount') as HTMLInputElement).value);
       const type = (form.elements.namedItem('type') as HTMLSelectElement).value;
-      const date = new Date().toISOString().split('T')[0]; // Use today's date
+      const date = new Date().toISOString().split('T')[0];
 
       const newTransaction = { id: transactions.length + 1, date, description, amount, type };
       setTransactions([...transactions, newTransaction]);
@@ -81,7 +82,7 @@ const AccountingPage = () => {
             <CartesianGrid strokeDasharray="3 3" />
             <XAxis dataKey="month" />
             <YAxis />
-            <Tooltip formatter={(value: number) => `₹${value.toLocaleString('en-IN')}`} />
+            <Tooltip content={<CustomTooltip />} />
             <Legend />
             <Line type="monotone" dataKey="Income" stroke="#10B981" strokeWidth={2} />
             <Line type="monotone" dataKey="Expense" stroke="#EF4444" strokeWidth={2} />
@@ -119,7 +120,7 @@ const AccountingPage = () => {
           </tbody>
         </table>
       </div>
-      
+
       {isModalOpen && (
         <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
           <div className="bg-white rounded-lg p-8 w-full max-w-md">
